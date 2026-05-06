@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #F8F9FC;
+  --color-text: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-border: #E2E8F0;
+  --color-surface: #FFFFFF;
+}
+
+.theme-navy {
+  --color-bg: #0F1F3D;
+  --color-text: #F8F9FC;
+  --color-text-secondary: #94A3B8;
+  --color-border: rgba(226, 232, 240, 0.1);
+  --color-surface: #1C2E5A;
+}
+
+.theme-black {
+  --color-bg: #000000;
+  --color-text: #FFFFFF;
+  --color-text-secondary: #CBD5E1;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-surface: #121212;
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-150 ease-in-out font-sans antialiased;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+}
+
+/* Animations */
+@layer utilities {
+  .animate-fast {
+    transition-duration: 150ms !important;
+  }
+  .animate-very-fast {
+    transition-duration: 75ms !important;
+  }
+  
+  .fade-in {
+    animation: fadeIn 150ms ease-in-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
